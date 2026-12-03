@@ -285,3 +285,6 @@ Schema version tracking is documented in [docs/MIGRATIONS.md](docs/MIGRATIONS.md
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+---
+
+Built by [Vinícius Raposo](https://fishraposo.github.io) — more work, and contact for fixed-price engagements.
