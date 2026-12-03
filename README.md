@@ -43,7 +43,7 @@ KnowledgeOps is a complete, production-ready platform for building internal AI k
 
 ### Why This Exists
 
-Most AI platform demos show a simple chatbot. Production systems need ingestion pipelines, retrieval quality controls, cost governance, evaluation harnesses, and observability. This project is the "final boss" portfolio piece that demonstrates all of these concerns working together.
+Most AI platform demos show a simple chatbot. Production systems need ingestion pipelines, retrieval quality controls, cost governance, evaluation harnesses, and observability. This project demonstrates all of these concerns working together.
 
 ### Key Capabilities
 
@@ -88,7 +88,7 @@ to an in-memory fallback when PostgreSQL or Redis is unavailable (see
 dataset behind a visible banner when the backend is unreachable.
 
 A deeper component view, request sequence diagrams, and the verification gate live in
-[docs/architecture.md](docs/architecture.md) and [docs/EXECUTION_PLAN.md](docs/EXECUTION_PLAN.md).
+docs/architecture.md and [docs/EXECUTION_PLAN.md](docs/EXECUTION_PLAN.md).
 
 ---
 
@@ -135,22 +135,22 @@ A deeper component view, request sequence diagrams, and the verification gate li
 ## Quick Start
 
 ```bash
-# Clone the repository
+## Clone the repository
 git clone <repo-url> knowledgeops
 cd knowledgeops
 
-# Copy environment variables
+## Copy environment variables
 cp .env.example .env
 
-# Edit .env with your API keys
-# At minimum, set OPENAI_API_KEY
+## Edit .env with your API keys
+## At minimum, set OPENAI_API_KEY
 
-# Start all services
+## Start all services
 docker compose up --build
 
-# Access the platform
-# Frontend:  http://localhost
-# API Docs:  http://localhost/api/docs
+## Access the platform
+## Frontend:  http://localhost
+## API Docs:  http://localhost/api/docs
 ```
 
 See [docs/QUICKSTART.md](docs/QUICKSTART.md) for the detailed walkthrough.
@@ -207,17 +207,17 @@ See `.env.example` for the complete list.
 Each service can be run independently for development:
 
 ```bash
-# Python services
+## Python services
 cd services/ingestion-service
 pip install -e ".[dev]"
 uvicorn app.main:app --reload --port 8002
 
-# LLM Gateway (TypeScript)
+## LLM Gateway (TypeScript)
 cd services/llm-gateway
 npm install
 npm run dev
 
-# Web App
+## Web App
 cd services/web-app
 npm install
 npm run dev
@@ -240,23 +240,23 @@ with Vitest (jsdom) and a Playwright smoke spec that boots Next.js with no backe
 exercises the demo-mode fallback.
 
 ```bash
-# Python unit/integration tests (per service, no infra required)
+## Python unit/integration tests (per service, no infra required)
 for svc in api-gateway auth-service ingestion-service retrieval-service eval-service trace-service; do
   (cd services/$svc && pytest -q)
 done
 
-# Lint + format (must stay clean)
+## Lint + format (must stay clean)
 ruff check services shared/python
 ruff format --check services shared/python
 
-# Frontend gate
+## Frontend gate
 cd services/web-app
 npx tsc --noEmit      # type-check
 npx vitest run        # unit + component tests
 npx next build        # production build
 npx playwright test   # end-to-end smoke (no backend)
 
-# Optional: full-stack integration tests against running services
+## Optional: full-stack integration tests against running services
 docker compose up -d
 pytest tests/ -v
 ```
