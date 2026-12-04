@@ -1,3 +1,8 @@
+> **Archived.** This repository is kept as a historical reference and is no longer maintained.
+> For current work, see the [portfolio](https://fishraposo.github.io).
+
+---
+
 # KnowledgeOps
 
 [![Tests](https://img.shields.io/badge/tests-passing-brightgreen)]() [![Coverage](https://img.shields.io/badge/coverage-75%25-yellow)]() [![Python](https://img.shields.io/badge/python-3.11-blue)]() [![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker)]() [![Next.js](https://img.shields.io/badge/Next.js-000?logo=next.js)]()
